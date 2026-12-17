@@ -286,6 +286,17 @@ p+p{margin-top:1.05em}
 .verificar-enlaces a{color:inherit;text-decoration:none;font-size:14px;border-bottom:1px solid currentColor;padding-bottom:2px;opacity:.8;transition:opacity .18s ease}
 .verificar-enlaces a:hover{opacity:1}
 
+/* ---------- 05 · Carrusel de casos ---------- */
+.casos-pista{display:flex;align-items:flex-start;overflow-x:auto;overflow-y:hidden;transition:height .35s ease;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.casos-pista::-webkit-scrollbar{display:none}
+.caso{flex:0 0 100%;min-width:0;scroll-snap-align:start;display:flex;flex-direction:column}
+.casos-control{display:flex;align-items:center;justify-content:space-between;border:var(--regla);border-top:none;background:var(--papel)}
+.casos-flecha{background:none;border:none;color:var(--tinta);font-size:20px;width:64px;height:52px;cursor:pointer;transition:background .18s ease,color .18s ease}
+.casos-flecha:first-child{border-right:var(--regla)}
+.casos-flecha:last-child{border-left:var(--regla)}
+.casos-flecha:hover{background:var(--tinta);color:var(--papel)}
+.casos-flecha:disabled{opacity:.25;cursor:default;background:none;color:var(--tinta)}
+
 /* ---------- 06 · Inversión ---------- */
 .cabeza-inversion{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px}
 .moneda{display:inline-flex;border:var(--regla);background:var(--papel)}
@@ -596,27 +607,73 @@ input:focus,select:focus{outline:none;border-bottom-width:2px;padding-bottom:7px
 <section class="seccion" id="s05">
   <div class="encabezado etiqueta"><span>Caso real</span><span>05</span></div>
   <div class="cuerpo">
-    <div class="partido">
-      <div class="foto natural"><img src="/img/caso-castillo.jpg" alt="Dr. Carlos Castillo Amaya"></div>
-      <div class="texto">
-        <span class="etiqueta" style="opacity:.5;margin-bottom:16px;display:block">Caso 01</span>
-        <h2 style="font-size:clamp(24px,3.4vw,40px)">Dr. Carlos Castillo Amaya</h2>
-        <p class="intro" style="margin-bottom:18px">Traumatología y Ortopedia · Zona 10, Ciudad de Guatemala</p>
-        <p>Más de un año de campaña continua. Pacientes llegando a consulta y reconociendo al doctor por sus anuncios.</p>
-        <p>Esa campaña nos enseñó algo que hoy aplicamos desde el primer día: el momento decisivo está en los diez minutos que siguen al clic.</p>
-        <div class="verificar">
-          <span class="etiqueta">Verifica el resultado</span>
-          <div class="verificar-enlaces">
-            <a href="https://www.drcastilloamaya.com/" target="_blank" rel="noopener">Sitio web</a>
-            <a href="https://www.instagram.com/drcastilloamaya/" target="_blank" rel="noopener">Instagram</a>
-            <a href="https://www.facebook.com/drcastilloamaya" target="_blank" rel="noopener">Facebook</a>
+    <div class="casos" aria-roledescription="carrusel" aria-label="Casos reales">
+      <div class="casos-pista" id="casosPista">
+
+      <article class="caso" aria-label="Caso 01 de 03">
+        <div class="partido">
+        <div class="foto natural"><img src="/img/caso-castillo.jpg" alt="Dr. Carlos Castillo Amaya"></div>
+        <div class="texto">
+          <span class="etiqueta" style="opacity:.5;margin-bottom:16px;display:block">Caso 01</span>
+          <h2 style="font-size:clamp(24px,3.4vw,40px)">Dr. Carlos Castillo Amaya</h2>
+          <p class="intro" style="margin-bottom:18px">Traumatología y Ortopedia · Zona 10, Ciudad de Guatemala</p>
+          <p>Más de un año de campaña continua. Pacientes llegando a consulta y reconociendo al doctor por sus anuncios.</p>
+          <p>Esa campaña nos enseñó algo que hoy aplicamos desde el primer día: el momento decisivo está en los diez minutos que siguen al clic.</p>
+          <div class="verificar">
+            <span class="etiqueta">Verifica el resultado</span>
+            <div class="verificar-enlaces">
+              <a href="https://www.drcastilloamaya.com/" target="_blank" rel="noopener">Sitio web</a>
+              <a href="https://www.instagram.com/drcastilloamaya/" target="_blank" rel="noopener">Instagram</a>
+              <a href="https://www.facebook.com/drcastilloamaya" target="_blank" rel="noopener">Facebook</a>
+            </div>
           </div>
         </div>
       </div>
-    </div>
-    <div class="cita">
-      <blockquote>&ldquo;Gracias a Mediteca, al regresar de mi sub-especialidad, logré agendar a mis primeros pacientes. Luego con el tiempo, logré dedicarme plenamente a mi clínica, siempre manteniendo mis anuncios activos.&rdquo;</blockquote>
-      <footer class="etiqueta">Dr. Carlos Castillo Amaya · Traumatólogo y Ortopedista</footer>
+      <div class="cita">
+        <blockquote>&ldquo;Gracias a Mediteca, al regresar de mi sub-especialidad, logré agendar a mis primeros pacientes. Luego con el tiempo, logré dedicarme plenamente a mi clínica, siempre manteniendo mis anuncios activos.&rdquo;</blockquote>
+        <footer class="etiqueta">Dr. Carlos Castillo Amaya · Traumatólogo y Ortopedista</footer>
+      </div>
+      </article>
+
+      <article class="caso" aria-label="Caso 02 de 03">
+        <div class="partido">
+          <div class="foto natural"><img src="/img/caso-lopez.jpg" alt="Dra. Virginia de López, oftalmóloga" loading="lazy"></div>
+          <div class="texto">
+            <span class="etiqueta" style="opacity:.5;margin-bottom:16px;display:block">Caso 02</span>
+            <h2 style="font-size:clamp(24px,3.4vw,40px)">Dra. Virginia de López</h2>
+            <p class="intro" style="margin-bottom:18px">Oftalmología · Ahuachapán, El Salvador</p>
+            <p>Veinte años de experiencia y formación en el Instituto Barraquer de Barcelona. Su clínica dio el salto digital completo con Mediteca.</p>
+            <p>Sitio web, perfiles en Meta y Google, correo de la clínica y WhatsApp de citas: todo listo para que sus pacientes la encuentren y agenden desde el anuncio.</p>
+            <div class="verificar">
+              <span class="etiqueta">Verifica el resultado</span>
+              <div class="verificar-enlaces">
+                <a href="https://www.instagram.com/dra.virginiadelopez/" target="_blank" rel="noopener">Instagram</a>
+                <a href="https://www.facebook.com/p/Dra-Virginia-de-L%C3%B3pez-Oftalm%C3%B3loga-61594247040724/" target="_blank" rel="noopener">Facebook</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="caso" aria-label="Caso 03 de 03">
+        <div class="partido">
+          <div class="foto natural"><img src="/img/caso-figueroa.jpg" alt="Dr. Óscar Figueroa C., salud metabólica" loading="lazy"></div>
+          <div class="texto">
+            <span class="etiqueta" style="opacity:.5;margin-bottom:16px;display:block">Caso 03</span>
+            <h2 style="font-size:clamp(24px,3.4vw,40px)">Dr. Óscar Figueroa C.</h2>
+            <p class="intro" style="margin-bottom:18px">Medicina Interna · Salud metabólica · Zona 10, Ciudad de Guatemala</p>
+            <p>Una idea clara para sus pacientes: el experto en diabetes que los entiende.</p>
+            <p>Sitio web con artículos que responden las preguntas reales de sus pacientes, y tres formas de atenderlos: consultorio en zona 10, a domicilio y por videoconsulta.</p>
+          </div>
+        </div>
+      </article>
+
+      </div>
+      <div class="casos-control">
+        <button type="button" class="casos-flecha" id="casosAnt" aria-label="Caso anterior">&larr;</button>
+        <span class="etiqueta" id="casosCuenta" aria-live="polite">01 / 03</span>
+        <button type="button" class="casos-flecha" id="casosSig" aria-label="Caso siguiente">&rarr;</button>
+      </div>
     </div>
   </div>
 </section>
@@ -1025,5 +1082,20 @@ document.getElementById('formulario').addEventListener('submit',function(e){
 })();
 </script>
 
+<script>
+(function(){
+  var pista=document.getElementById('casosPista'); if(!pista) return;
+  var casos=pista.querySelectorAll('.caso'), ant=document.getElementById('casosAnt'), sig=document.getElementById('casosSig'), cuenta=document.getElementById('casosCuenta');
+  var n=casos.length, pad=function(i){return (i<10?'0':'')+i};
+  function actual(){return Math.round(pista.scrollLeft/pista.clientWidth)}
+  function pintar(){var i=Math.max(0,Math.min(n-1,actual()));pista.style.height=casos[i].offsetHeight+'px';cuenta.textContent=pad(i+1)+' / '+pad(n);ant.disabled=i<=0;sig.disabled=i>=n-1}
+  function ir(i){pista.scrollTo({left:Math.max(0,Math.min(n-1,i))*pista.clientWidth})}
+  ant.addEventListener('click',function(){ir(actual()-1)});
+  sig.addEventListener('click',function(){ir(actual()+1)});
+  pista.addEventListener('scroll',function(){window.requestAnimationFrame(pintar)},{passive:true});
+  window.addEventListener('resize',pintar);
+  pintar();
+})();
+</script>
 </body>
 </html>
